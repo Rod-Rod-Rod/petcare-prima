@@ -43,10 +43,38 @@ class ModeloTest {
         assertNotNull(errorDeClave("1234567"))
     }
 
+    @Test fun `las fechas cercanas se leen fácil`() {
+        assertEquals("Hoy, 09:30", Fechas.cercana(hoy.atTime(9, 30), hoy))
+        assertEquals("Mañana, 07:00", Fechas.cercana(hoy.plusDays(1).atTime(7, 0), hoy))
+        assertEquals("mié 18 mar, 10:00", Fechas.cercana(hoy.plusDays(3).atTime(10, 0), hoy))
+        assertEquals("5 ene 2027, 15:00", Fechas.cercana(LocalDateTime.of(2027, 1, 5, 15, 0), hoy))
+    }
+
+    @Test fun `las listas se agrupan por cercanía`() {
+        val ahora = hoy.atTime(12, 0)
+        fun grupo(f: LocalDateTime, hecho: Boolean = false) =
+            Fechas.grupo(Evento(mascotaId = 1, tipo = Tipo.CITA, titulo = "x", fecha = f, hecho = hecho), ahora)
+        assertEquals("Atrasado", grupo(hoy.atTime(9, 0)))
+        assertEquals("Hoy", grupo(hoy.atTime(18, 0)))
+        assertEquals("Mañana", grupo(hoy.plusDays(1).atTime(7, 0)))
+        assertEquals("En los próximos días", grupo(hoy.plusDays(7).atTime(7, 0)))
+        assertEquals("Más adelante", grupo(hoy.plusDays(8).atTime(7, 0)))
+        assertEquals("Marzo 2026", grupo(hoy.atTime(9, 0), hecho = true))
+    }
+
+    @Test fun `lo que se repite salta las fechas perdidas`() {
+        val f = LocalDateTime.of(2026, 1, 31, 8, 0)
+        assertNull(Repetir.NUNCA.siguiente(f, f))
+        assertEquals(LocalDateTime.of(2026, 2, 28, 8, 0), Repetir.MES.siguiente(f, f))
+        assertEquals(LocalDateTime.of(2026, 3, 31, 8, 0), Repetir.MES.siguiente(f, LocalDateTime.of(2026, 3, 1, 0, 0)))
+        assertEquals(LocalDateTime.of(2026, 2, 7, 8, 0), Repetir.SEMANA.siguiente(f, f))
+    }
+
     @Test fun `la cita avisa una hora antes y lo hecho no se atrasa`() {
         val f = LocalDateTime.of(2026, 3, 1, 10, 0)
         val cita = Evento(mascotaId = 1, tipo = Tipo.CITA, titulo = "x", fecha = f)
         assertEquals(f.minusHours(1), cita.horaDeAviso())
+        assertEquals(f.minusDays(1), cita.horaDeAviso(Anticipacion.DIA))
         assertEquals(f, cita.copy(tipo = Tipo.RECORDATORIO).horaDeAviso())
         assertTrue(cita.atrasado(f.plusMinutes(1)))
         assertFalse(cita.copy(hecho = true).atrasado(f.plusMinutes(1)))

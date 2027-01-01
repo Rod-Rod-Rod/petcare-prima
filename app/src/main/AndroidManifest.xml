@@ -24,6 +24,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".MenuAct" android:exported="false" />
+        <activity android:name=".AjustesAct" android:exported="false" />
         <activity android:name=".ListaAct" android:exported="false" />
         <activity android:name=".MascotaAct" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".EventoAct" android:exported="false" android:windowSoftInputMode="adjustResize" />

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/destacada"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Quién y cuándo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/icono"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/hueco_redondo"
+            android:importantForAccessibility="no"
+            app:shapeAppearanceOverlay="@style/Redonda" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/cuando"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/sobre_destacada"
+                    android:textSize="@dimen/letra_titulo"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/detalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/sobre_destacada_suave"
+                    android:textSize="@dimen/letra_cuerpo" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Qué hay que hacer -->
+    <TextView
+        android:id="@+id/titulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/sobre_destacada"
+        android:textSize="@dimen/letra_grande"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp" />
+
+    <TextView
+        android:id="@+id/notas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/sobre_destacada_suave"
+        android:textSize="@dimen/letra_cuerpo"
+        android:layout_marginTop="4dp" />
+
+    <Button
+        android:id="@+id/accion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Marcar como hecho"
+        android:textColor="@color/sobre_boton_destacada"
+        app:backgroundTint="@color/boton_destacada" />
+</LinearLayout>

@@ -1,47 +1,76 @@
 <resources>
     <!-- Siempre claro: los colores de la app no cambian con el modo oscuro -->
     <style name="Theme.PetCare" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/buttons</item>
+        <item name="colorPrimary">@color/acento</item>
         <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/acento</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/tarjeta</item>
+        <item name="colorControlActivated">@color/acento</item>
+        <item name="android:colorAccent">@color/acento</item>
+        <item name="android:datePickerDialogTheme">@style/Calendario</item>
+        <item name="android:timePickerDialogTheme">@style/Calendario</item>
         <item name="colorError">@color/alerta</item>
+        <item name="elevationOverlayEnabled">false</item>
         <item name="android:colorBackground">@color/background</item>
         <item name="colorOnSurface">@color/text</item>
         <item name="colorOnSurfaceVariant">@color/parraf</item>
         <item name="colorOutline">@color/parraf</item>
         <item name="colorSurfaceContainerHigh">@color/tarjeta</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:fontFamily">@font/antonio</item>
-        <item name="fontFamily">@font/antonio</item>
+        <item name="android:fontFamily">@font/letra</item>
+        <item name="fontFamily">@font/letra</item>
         <item name="materialButtonStyle">@style/Boton</item>
     </style>
 
+    <style name="Calendario" parent="ThemeOverlay.Material3.Dialog">
+        <item name="colorPrimary">@color/acento</item>
+        <item name="colorSecondary">@color/acento</item>
+        <item name="colorAccent">@color/acento</item>
+        <item name="android:colorAccent">@color/acento</item>
+        <item name="android:colorBackgroundFloating">@color/tarjeta</item>
+        <item name="android:windowBackground">@drawable/tarjeta_grande</item>
+    </style>
+
     <style name="Boton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/boton_fondo</item>
+        <item name="android:textColor">@color/boton_texto</item>
         <item name="android:minHeight">56dp</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:fontFamily">@font/antonio</item>
+        <item name="android:textSize">@dimen/letra_cuerpo</item>
+        <item name="android:fontFamily">@font/letra</item>
         <item name="shapeAppearanceOverlay">@style/Esquinas</item>
     </style>
     <style name="Boton.Texto" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">48dp</item>
-        <item name="android:textSize">17sp</item>
-        <item name="android:fontFamily">@font/antonio</item>
+        <item name="android:textSize">@dimen/letra_cuerpo</item>
+        <item name="android:fontFamily">@font/letra</item>
     </style>
     <style name="Esquinas" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="Redonda" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="Grande" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
     </style>
     <style name="Titulo" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:fontFamily">@font/anton</item>
+        <item name="android:textSize">@dimen/letra_titulo</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/letra</item>
         <item name="android:textColor">@color/text</item>
     </style>
     <style name="Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginTop">16dp</item>
     </style>
     <style name="Lista" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginTop">16dp</item>
     </style>
 </resources>

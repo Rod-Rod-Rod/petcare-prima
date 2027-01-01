@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Colores sacados del logo -->
     <color name="white">#FFFFFFFF</color>
-    <color name="background">#F9E4C8</color>
-    <color name="tarjeta">#FFF6EA</color>
-    <color name="text">#5D2E0D</color>
-    <color name="buttons">#B34700</color>
-    <color name="parraf">#735C45</color>
+    <color name="background">#FEF4E8</color>
+    <color name="tarjeta">#FFFFFF</color>
+    <color name="hueco">#FBD9B0</color>
+    <color name="linea">#F3DDC4</color>
+    <color name="text">#592D1D</color>
+    <color name="parraf">#7A5543</color>
     <color name="alerta">#A3180F</color>
+    <!-- Acento: textos y dibujos que se tocan -->
+    <color name="acento">#A04E16</color>
+    <color name="buttons">#FA8224</color>
+    <color name="sobre_boton">#3F1D11</color>
+    <!-- La tarjeta de lo que toca primero -->
+    <color name="destacada">#592D1D</color>
+    <color name="sobre_destacada">#FFFFFF</color>
+    <color name="sobre_destacada_suave">#FEB952</color>
+    <color name="boton_destacada">#FA8224</color>
+    <color name="sobre_boton_destacada">#3F1D11</color>
 </resources>

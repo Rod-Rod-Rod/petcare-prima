@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Escala de letra: solo estos cinco tamaños -->
+    <dimen name="letra_grande">28sp</dimen>
+    <dimen name="letra_titulo">22sp</dimen>
+    <dimen name="letra_subtitulo">18sp</dimen>
+    <dimen name="letra_cuerpo">16sp</dimen>
+    <dimen name="letra_detalle">14sp</dimen>
+    <!-- Las medidas de las pantallas son múltiplos de 8dp; 4dp solo entre textos juntos -->
+</resources>

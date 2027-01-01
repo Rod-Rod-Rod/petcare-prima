@@ -24,6 +24,8 @@ abstract class Pantalla : AppCompatActivity() {
     protected val datos by lazy { Datos.de(this) }
     protected val usuario by lazy { Sesion.usuario(this) }
 
+    protected fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
+
     protected fun preparar(diseno: Int, titulo: String? = null) {
         val claro = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(claro, claro)

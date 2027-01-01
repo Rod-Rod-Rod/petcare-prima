@@ -7,12 +7,18 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
+import com.google.android.material.snackbar.Snackbar
 import java.time.LocalDate
 import java.time.LocalDateTime
+import kotlin.concurrent.thread
 
 /** Lo común de los dos formularios: textos, listas, errores y borrar. */
 abstract class Formulario : Pantalla() {
@@ -49,14 +55,51 @@ abstract class Formulario : Pantalla() {
 }
 
 class MascotaAct : Formulario() {
+    private var foto: String? = null
+    private val elegir = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { origen ->
+        if (origen != null) thread {
+            val nueva = Fotos.copiar(this, origen)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (nueva == null) Snackbar.make(findViewById(R.id.raiz), "No se pudo abrir esa foto", Snackbar.LENGTH_LONG).show()
+                else verFoto(nueva)
+            }
+        }
+    }
+
+    private fun verFoto(nombre: String?) {
+        foto = nombre
+        findViewById<ImageView>(R.id.foto).ponerFoto(nombre, figura(texto(R.id.txtEspecie)))
+        findViewById<TextView>(R.id.btnFoto).text = if (nombre == null) "Poner foto" else "Cambiar foto"
+        findViewById<View>(R.id.btnQuitarFoto).isVisible = nombre != null
+    }
+
+    override fun onSaveInstanceState(estado: Bundle) {
+        super.onSaveInstanceState(estado)
+        estado.putString("foto", foto)
+    }
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        if (usuario != 0L) verFoto(foto)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!conSesion()) return
         preparar(R.layout.activity_mascota, if (id == 0L) "Nueva mascota" else "Editar mascota")
         opciones(R.id.txtEspecie, ESPECIES)
 
+        foto = savedInstanceState?.getString("foto")
+        val pedirFoto = View.OnClickListener { elegir.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        findViewById<View>(R.id.foto).setOnClickListener(pedirFoto)
+        findViewById<View>(R.id.btnFoto).setOnClickListener(pedirFoto)
+        findViewById<View>(R.id.btnQuitarFoto).setOnClickListener { verFoto(null) }
+        // Sin foto se ve el dibujo de la especie, así que cambia con ella
+        campo(R.id.txtEspecie).doAfterTextChanged { if (foto == null) verFoto(null) }
         if (savedInstanceState == null && id != 0L) {
             val m = datos.mascota(usuario, id) ?: return finish()
+            foto = m.foto
             campo(R.id.txtNombre).setText(m.nombre)
             findViewById<AutoCompleteTextView>(R.id.txtEspecie).setText(m.especie, false)
             campo(R.id.txtRaza).setText(m.raza)
@@ -84,7 +127,7 @@ class MascotaAct : Formulario() {
             revisar(R.id.cajaPeso, if (peso.isNotEmpty() && leerPeso(peso) == null) "Escribe un peso mayor que 0" else null)
         ).all { it }
         if (!bien) return
-        datos.guardar(usuario, Mascota(id, texto(R.id.txtNombre), texto(R.id.txtEspecie), texto(R.id.txtRaza), Fechas.dia(texto(R.id.txtNacimiento)), leerPeso(peso), texto(R.id.txtNotas)))
+        datos.guardar(usuario, Mascota(id, texto(R.id.txtNombre), texto(R.id.txtEspecie), texto(R.id.txtRaza), Fechas.dia(texto(R.id.txtNacimiento)), leerPeso(peso), texto(R.id.txtNotas), foto))
         finish()
     }
 }
@@ -102,9 +145,15 @@ class EventoAct : Formulario() {
         val mascotas = datos.mascotas(usuario)
         val nombres = mascotas.mapIndexed { i, m -> if (mascotas.count { it.nombre == m.nombre } > 1) "${m.nombre} (${i + 1})" else m.nombre }
         opciones(R.id.txtMascota, nombres)
+        opciones(R.id.txtRepetir, Repetir.entries.map { it.texto })
+        findViewById<View>(R.id.cajaRepetir).isVisible = !esCita
 
         if (savedInstanceState == null) {
-            val elegida = if (evento != null) mascotas.indexOfFirst { it.id == evento.mascotaId } else if (mascotas.size == 1) 0 else -1
+            val elegida = if (mascotas.size == 1) 0 else {
+                val deQuien = evento?.mascotaId ?: intent.getLongExtra("mascota", 0)
+                mascotas.indexOfFirst { it.id == deQuien }
+            }
+            findViewById<AutoCompleteTextView>(R.id.txtRepetir).setText((evento?.repetir ?: Repetir.NUNCA).texto, false)
             if (elegida >= 0) findViewById<AutoCompleteTextView>(R.id.txtMascota).setText(nombres[elegida], false)
             if (evento != null) {
                 campo(R.id.txtTitulo).setText(evento.titulo)
@@ -128,7 +177,8 @@ class EventoAct : Formulario() {
                 revisar(R.id.cajaFecha, if (fecha == null) "Elige la fecha y la hora" else null)
             ).all { it }
             if (!bien) return@setOnClickListener
-            val nuevo = Evento(id, mascota!!.id, tipo, texto(R.id.txtTitulo), fecha!!, texto(R.id.txtNotas), evento?.hecho ?: false)
+            val nuevo = Evento(id, mascota!!.id, tipo, texto(R.id.txtTitulo), fecha!!, texto(R.id.txtNotas), evento?.hecho ?: false,
+                Repetir.entries.firstOrNull { it.texto == texto(R.id.txtRepetir) } ?: Repetir.NUNCA)
             Avisos.programar(this, nuevo.copy(id = datos.guardar(usuario, nuevo)))
             finish()
         }

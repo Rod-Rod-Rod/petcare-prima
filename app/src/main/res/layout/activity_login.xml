@@ -33,10 +33,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
-            android:fontFamily="@font/anton"
             android:gravity="center"
             android:textColor="@color/text"
-            android:textSize="36sp"
+            android:textSize="@dimen/letra_grande"
             android:text="Bienvenido a PetCare" />
 
         <com.google.android.material.textfield.TextInputLayout
@@ -96,7 +95,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:textColor="@color/parraf"
-            android:textSize="16sp"
+            android:textSize="@dimen/letra_cuerpo"
             android:text="La cuenta y los datos se guardan solo en este teléfono." />
       </LinearLayout>
     </ScrollView>

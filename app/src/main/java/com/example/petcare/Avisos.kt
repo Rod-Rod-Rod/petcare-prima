@@ -10,6 +10,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import java.time.LocalDateTime
 import java.time.ZoneId
 
@@ -19,8 +20,8 @@ object Avisos {
 
     fun programar(c: Context, e: Evento) {
         val alarmas = c.getSystemService(AlarmManager::class.java)
-        val hora = e.horaDeAviso()
-        if (e.hecho || hora <= LocalDateTime.now()) return cancelar(c, e.id)
+        val hora = e.horaDeAviso(Ajustes.anticipacion(c))
+        if (!Ajustes.avisos(c) || e.hecho || hora <= LocalDateTime.now()) return cancelar(c, e.id)
         alarmas.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, hora.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), intento(c, e.id))
     }
 
@@ -36,7 +37,7 @@ object Avisos {
     )
 
     fun mostrar(c: Context, e: Evento) {
-        if (c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val avisos = c.getSystemService(NotificationManager::class.java)
         avisos.createNotificationChannel(NotificationChannel(CANAL, "Citas y recordatorios", NotificationManager.IMPORTANCE_DEFAULT))
         val abrir = PendingIntent.getActivity(c, 0, Intent(c, LoginAct::class.java), PendingIntent.FLAG_IMMUTABLE)

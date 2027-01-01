@@ -22,7 +22,7 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:divider="@android:color/transparent"
-        android:dividerHeight="10dp"
+        android:dividerHeight="0dp"
         android:padding="16dp"
         android:scrollbarStyle="outsideOverlay" />
 
@@ -34,7 +34,7 @@
         android:gravity="center"
         android:padding="32dp"
         android:textColor="@color/parraf"
-        android:textSize="18sp"
+        android:textSize="@dimen/letra_cuerpo"
         android:visibility="gone" />
 
     <Button
@@ -43,4 +43,14 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginVertical="8dp" />
+
+    <Button
+        android:id="@+id/btnAgregarOtro"
+        style="@style/Boton.Texto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="Agregar recordatorio"
+        android:visibility="gone" />
 </LinearLayout>
